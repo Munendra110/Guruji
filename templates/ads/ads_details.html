@@ -1,0 +1,11 @@
+
+{% if ad.image and ad.image.url %}
+    <img src="{{ ad.image.url }}" width="200">
+{% else %}
+    <p>Image not available</p>
+{% endif %}
+
+<p>{{ ad.description }}</p>
+<p><b>Contact:</b> {{ ad.contact_details }}</p>
+<h2>{{ ad.location }}</h2>
+

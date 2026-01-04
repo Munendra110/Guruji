@@ -1,0 +1,12 @@
+<h2>Ads List</h2>
+
+{% for ad in ads %}
+    <div>
+        {% if ad.image %}
+        <img src="{{ ad.image.url }}" width="200">
+        {% endif %}
+        <h3>{{ ad.location }}</h3>
+        <p>{{ ad.description|truncatewords:15 }}</p>
+        <a href="{% url 'ads_detail' ad.slug %}">View</a>
+    </div>
+{% endfor %}

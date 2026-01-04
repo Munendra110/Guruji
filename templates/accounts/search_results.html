@@ -1,0 +1,38 @@
+{% if users %} {% for user in users %}
+<div class="user-card">
+  <p><strong>Username:</strong> {{ user.username }}</p>
+
+  <p>
+    <strong>City:</strong>
+    {{ user.contact_info.city|default:"N/A" }}
+  </p>
+
+  <p>
+    <strong>Occupation:</strong>
+    {{ user.professional_info.occupation|default:"N/A" }}
+  </p>
+
+  {% if user != request.user %}
+  <form method="post" action="{% url 'send_contact_request' user.id %}">
+    {% csrf_token %}
+    <button type="submit">Contact Request</button>
+  </form>
+  {% endif %}
+  
+</div>
+{% endfor %}
+
+<!-- <div class="pagination">
+    {% if users.has_previous %}
+      <a href="?page={{ users.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>
+      Page {{ users.number }} of {{ users.paginator.num_pages }}
+    </span>
+
+    {% if users.has_next %}
+      <a href="?page={{ users.next_page_number }}">Next</a>
+    {% endif %}
+  </div>
+{% endif %} -->

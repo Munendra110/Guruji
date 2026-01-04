@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+        <div class="card shadow p-4" style="max-width: 650px; margin: auto; border-radius: 15px;">
+
+            <h3 class="text-center mb-4">Create an Account</h3>
+
+            <!-- ✅ SUCCESS MESSAGES -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+
+
+                <h5>User Details</h5>
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        {{ user_form.first_name.label_tag }}
+                        {{ user_form.first_name }}
+                        {% if user_form.first_name.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.first_name.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ user_form.last_name.label_tag }}
+                        {{ user_form.last_name }}
+                        {% if user_form.last_name.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.last_name.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        {{ user_form.username.label_tag }}
+                        {{ user_form.username }}
+                        {% if user_form.username.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.username.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        {{ user_form.email.label_tag }}
+                        {{ user_form.email }}
+                        {% if user_form.email.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.email.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ user_form.password1.label_tag }}
+                        {{ user_form.password1 }}
+                        {% if user_form.password1.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.password1.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ user_form.password2.label_tag }}
+                        {{ user_form.password2 }}
+                        {% if user_form.password2.errors %}
+                            <div class="text-danger small">
+                                {% for error in user_form.password2.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5>Contact Information</h5>
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        {{ contact_form.phone.label_tag }}
+                        {{ contact_form.phone }}
+                        {% if contact_form.phone.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.phone.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ contact_form.dob.label_tag }}
+                        {{ contact_form.dob }}
+                        {% if contact_form.dob.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.dob.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ contact_form.gender.label_tag }}
+                        {{ contact_form.gender }}
+                        {% if contact_form.gender.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.gender.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        {{ contact_form.address.label_tag }}
+                        {{ contact_form.address }}
+                        {% if contact_form.address.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.address.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        {{ contact_form.country.label_tag }}
+                        {{ contact_form.country }}
+                        {% if contact_form.country.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.country.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        {{ contact_form.state.label_tag }}
+                        {{ contact_form.state }}
+                        {% if contact_form.state.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.state.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        {{ contact_form.city.label_tag }}
+                        {{ contact_form.city }}
+                        {% if contact_form.city.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.city.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        {{ contact_form.postal_code.label_tag }}
+                        {{ contact_form.postal_code }}
+                        {% if contact_form.postal_code.errors %}
+                            <div class="text-danger small">
+                                {% for error in contact_form.postal_code.errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Register
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
+
+<script>
+document.getElementById("id_country").addEventListener("change", function () {
+    const country = this.value;
+    const stateSelect = document.getElementById("id_state");
+
+    stateSelect.innerHTML = '<option value="">Select State</option>';
+
+    fetch(`/ajax/states/?country=${encodeURIComponent(country)}`)
+
+        .then(response => response.json())
+        .then(data => {
+            console.log("Country:", country);
+            data.states.forEach(function (state) {
+                const option = document.createElement("option");
+                option.value = state;
+                option.textContent = state;
+                stateSelect.appendChild(option);
+            });
+        });
+});
+</script>

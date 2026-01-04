@@ -1,0 +1,68 @@
+{% block content %}
+<div class="container mt-4">
+  <h4>Sangat Community</h4>
+
+  <form method="get" action="{% url 'sangat-search-results' %}">
+    <div class="row g-2">
+
+      <div class="col-md-3">
+        <input
+          type="text"
+          name="country"
+          class="form-control"
+          placeholder="Country"
+          required
+          value="{{ request.GET.country }}"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <input
+          type="text"
+          name="state"
+          class="form-control"
+          placeholder="State"
+          required
+          value="{{ request.GET.state }}"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <input
+          type="text"
+          name="city"
+          class="form-control"
+          placeholder="City"
+          required
+          value="{{ request.GET.city }}"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <input
+          type="text"
+          name="occupation"
+          class="form-control"
+          placeholder="Occupation"
+          required
+          value="{{ request.GET.occupation }}"
+        />
+      </div>
+
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100" type="submit">
+          Search
+        </button>
+      </div>
+
+    </div>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-warning mt-3">
+      {{ error }}
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

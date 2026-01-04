@@ -1,0 +1,36 @@
+{% extends "community_service/base.html" %}
+
+{% block content %}
+<h2>{{ need.title }}</h2>
+<p><strong>description:</strong>{{ need.description }}</p>
+<p><strong>Location:</strong>{{need.location}}</p>
+<p><strong>Category:</strong>{{need.category}}</p>
+<p><strong>Urgency:</strong>{{need.urgency}}</p>
+<p>{{need.image}}</p>
+
+<p><strong>Status:</strong> {{ need.status }}</p>
+
+{% if user.is_authenticated %}
+
+    {% if need.status == "Open" %}
+        <form method="post" action="{% url 'accept_need' need.id %}">
+            {% csrf_token %}
+            <button type="submit">Accept & Help</button>
+        </form>
+    {% endif %}
+
+    {% if need.status == "In Progress" and need.assignment.helper == user %}
+        <form method="post" action="{% url 'cancel_need' need.id %}">
+            {% csrf_token %}
+            <button type="submit">Cancel</button>
+        </form>
+
+        <form method="post" action="{% url 'complete_need' need.id %}">
+            {% csrf_token %}
+            <button type="submit">Mark Completed</button>
+        </form>
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}

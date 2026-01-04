@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>News App</title>
+<style>
+body { font-family: Arial; }
+.news-box {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+img {
+    max-width: 300px;
+    height: auto;
+}
+</style>
+</head>
+<body>
+
+<h1>Latest News</h1>
+
+{% for n in news_item %}
+<div class="news-box">
+
+    {% if n.image %}
+        <img src="{{ n.image.url }}" alt="news image">
+    {% endif %}
+
+    <h2>{{ n.title }}</h2>
+    <p><strong>Category:</strong> {{ n.category }}</p>
+    <p>{{ n.content }}</p>
+    <p><strong>Published:</strong> {{ n.date_published }}</p>
+
+</div>
+{% empty %}
+<p>No news available</p>
+{% endfor %}
+
+</body>
+</html>

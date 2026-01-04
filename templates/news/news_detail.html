@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ news.title }}</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 900px;
+            margin: auto;
+        }
+        .main-news {
+            margin-bottom: 40px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .sidebar {
+            border-top: 2px solid #ddd;
+            padding-top: 20px;
+        }
+        .sidebar h3 {
+            margin-bottom: 10px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- MAIN NEWS -->
+<div class="main-news">
+    <h1>{{ news.title }}</h1>
+
+    {% if news.image %}
+        <img src="{{ news.image.url }}" alt="{{ news.title }}">
+    {% endif %}
+
+    <p><strong>Category:</strong> {{ news.category }}</p>
+    <p><strong>Published:</strong> {{ news.date_published }}</p>
+
+    <p>{{ news.content }}</p>
+</div>
+
+<!-- RELATED / LATEST NEWS -->
+<div class="sidebar">
+    <h3>Latest News</h3>
+    <ul>
+        {% for item in news_items %}
+            <li>
+                <a href="{% url 'news_detail' item.slug %}">
+                    {{ item.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No other news</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'community_service/base.html' %}
+
+{% block content %}
+<h2>All Help Requests</h2>
+
+{% if needs %}
+    <ul>
+        {% for need in needs %}
+            <li>
+                <strong>{{ need.title }}</strong><br>
+                Category: {{ need.category }} |
+                Urgency: {{ need.urgency }} |
+                Status: {{ need.status }} <br>
+
+                <a href="{% url 'need_detail' need.id %}">View Details</a>
+
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No needs found.</p>
+{% endif %}
+
+{% endblock %}

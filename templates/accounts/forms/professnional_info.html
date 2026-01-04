@@ -1,0 +1,27 @@
+<form method="post" action="{% url 'professional-info' %}">
+  {% csrf_token %}
+
+  <h4 class="mb-3">Professional Information</h4>
+
+  <div class="mb-3">
+    <label class="form-label">Occupation</label>
+    {{ professional_form.occupation }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Education</label>
+    {{ professional_form.education }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">School / College</label>
+    {{ professional_form.school }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Organization</label>
+    {{ professional_form.organization }}
+  </div>
+
+  <button type="submit" class="btn btn-primary mt-2">Save</button>
+</form>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Shree Nirmal Singh Babaji</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #f97316;
+        --secondary-color: #0ea5e9;
+        --light-color: #f8fafc;
+        --dark-color: #1e293b;
+        --accent-color: #10b981;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: var(--primary-color) !important;
+      }
+
+      .sidebar {
+        background-color: white;
+        border-right: 1px solid #eaeaea;
+        min-height: calc(100vh - 73px);
+        position: sticky;
+        top: 73px;
+        padding-top: 20px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar .nav-link {
+        color: #555;
+        padding: 12px 20px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .sidebar .nav-link:hover,
+      .sidebar .nav-link.active {
+        background-color: rgba(249, 115, 22, 0.1);
+        color: var(--primary-color);
+      }
+
+      .sidebar .nav-link i {
+        width: 25px;
+        text-align: center;
+        margin-right: 10px;
+      }
+
+      .profile-header {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #fb923c 100%
+        );
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 20px rgba(249, 115, 22, 0.2);
+      }
+
+      .profile-pic {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 5px solid white;
+        object-fit: cover;
+      }
+
+      .stats-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+        height: 100%;
+      }
+
+      .stats-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stats-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+      }
+
+      .stats-number {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--dark-color);
+      }
+
+      .activity-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .activity-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 15px;
+      }
+
+      .badge-pill {
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 500;
+      }
+
+      .tab-content {
+        background-color: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-tabs {
+        border-bottom: 2px solid #eaeaea;
+      }
+
+      .nav-tabs .nav-link {
+        color: #666;
+        border: none;
+        padding: 12px 25px;
+        font-weight: 500;
+        border-radius: 8px 8px 0 0;
+      }
+
+      .nav-tabs .nav-link.active {
+        color: var(--primary-color);
+        background-color: rgba(249, 115, 22, 0.1);
+        border-bottom: 3px solid var(--primary-color);
+      }
+
+      .form-control,
+      .form-select {
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.25rem rgba(249, 115, 22, 0.25);
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        padding: 10px 25px;
+        border-radius: 50px;
+        font-weight: 500;
+      }
+
+      .btn-primary:hover {
+        background-color: #ea580c;
+        border-color: #ea580c;
+      }
+
+      .btn-outline-primary {
+        border-radius: 50px;
+        padding: 8px 20px;
+      }
+
+      .donation-badge {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: var(--accent-color);
+      }
+
+      .seva-badge {
+        background-color: rgba(14, 165, 233, 0.1);
+        color: var(--secondary-color);
+      }
+
+      .event-badge {
+        background-color: rgba(249, 115, 22, 0.1);
+        color: var(--primary-color);
+      }
+
+      .content-badge {
+        background-color: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #999;
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #ddd;
+      }
+
+      .progress-bar {
+        background-color: var(--primary-color);
+        border-radius: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          min-height: auto;
+          position: static;
+          border-right: none;
+          border-bottom: 1px solid #eaeaea;
+          padding-bottom: 20px;
+        }
+
+        .profile-header {
+          text-align: center;
+        }
+
+        .navbar-brand {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-flower1 me-2"></i>Guruji
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html"
+                ><i class="bi bi-house-door me-1"></i> Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#events"
+                ><i class="bi bi-calendar-event me-1"></i> Events</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#library"
+                ><i class="bi bi-collection-play me-1"></i> Library</a
+              >
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="bi bi-person-circle me-1"></i> Rajesh Kumar
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item active" href="profile.html"
+                    ><i class="bi bi-person me-2"></i> My Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="bi bi-bookmark me-2"></i> Saved Content</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="bi bi-gear me-2"></i> Settings</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="bi bi-box-arrow-right me-2"></i> Logout</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 col-xl-2 d-none d-lg-block sidebar">
+          <div class="text-center mb-4">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+              class="profile-pic mb-3"
+              alt="Profile Picture"
+            />
+            <h5 class="mb-1">Rajesh Kumar</h5>
+            <p class="text-muted mb-3">Devotee since 2020</p>
+            <a href="#" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-pencil me-1"></i> Edit Profile
+            </a>
+          </div>
+
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="#personal-info" data-bs-toggle="tab">
+                <i class="bi bi-person"></i> Personal Info
+              </a>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="#professnional-info" data-bs-toggle="tab">
+                <i class="bi bi-briefcase"></i> Professional Info
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="bi bi-heart"></i> My Seva
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="bi bi-calendar-check"></i> Settings
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="bi bi-shield-check"></i> Privacy
+              </a>
+            </li>
+            <li class="nav-item mt-4">
+              <a class="nav-link text-danger" href="{% url 'logout' %}">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </a>
+            </li>
+          </ul>
+
+          <div class="mt-5 px-3">
+            <div class="card border-0 bg-light">
+              <div class="card-body">
+                <h6 class="card-title">Spiritual Progress</h6>
+                <div class="mb-2">
+                  <small>Satsang Attendance</small>
+                  <div class="progress" style="height: 8px">
+                    <div class="progress-bar" style="width: 75%"></div>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <small>Seva Hours</small>
+                  <div class="progress" style="height: 8px">
+                    <div class="progress-bar" style="width: 40%"></div>
+                  </div>
+                </div>
+                <div>
+                  <small>Content Completed</small>
+                  <div class="progress" style="height: 8px">
+                    <div class="progress-bar" style="width: 60%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content mt-4">
+          <div class="tab-pane fade show active" id="personal-info">
+            <div class="row justify-content-center">
+              <div class="col-12 col-md-8 col-lg-6">
+                {% include "accounts/forms/personal_info.html" %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="tab-content mt-4">
+          <div class="tab-pane fade show active" id="professnional-info">
+            <div class="row justify-content-center">
+              <div class="col-12 col-md-8 col-lg-6">
+                {% include "accounts/forms/professnional_info.html" %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+  
+
+
+
+
+        <!-- Main Content Area -->
+        <div class="col-lg-9 col-xl-10">
+          <!-- Profile Header (Mobile) -->
+          <div class="d-block d-lg-none mt-4">
+            <div class="profile-header">
+              <div class="row align-items-center">
+                <div class="col-4 text-center">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                    class="profile-pic"
+                    alt="Profile Picture"
+                  />
+                </div>
+                <div class="col-8">
+                  <h4 class="mb-1">Rajesh Kumar</h4>
+                  <p class="mb-2">Devotee since 2020</p>
+                  <a href="#" class="btn btn-light btn-sm">
+                    <i class="bi bi-pencil me-1"></i> Edit Profile
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Sidebar Tabs -->
+            <div class="mobile-nav mb-4">
+              <div
+                class="nav nav-pills nav-fill bg-white rounded shadow-sm p-2"
+              >
+                <a class="nav-link active" href="#"
+                  ><i class="bi bi-speedometer2 me-1"></i> Dashboard</a
+                >
+                <a class="nav-link" href="#"
+                  ><i class="bi bi-calendar-check me-1"></i> Events</a
+                >
+                <a class="nav-link" href="#"
+                  ><i class="bi bi-heart me-1"></i> Seva</a
+                >
+                <a class="nav-link" href="#"
+                  ><i class="bi bi-gear me-1"></i> Settings</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+
+
+
+

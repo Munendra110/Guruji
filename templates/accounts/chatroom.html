@@ -1,0 +1,15 @@
+<h3>Chat with participants</h3>
+<div class="chat-window">
+  {% for message in messages %}
+    <p><strong>{{ message.sender.get_full_name }}:</strong> {{ message.text }}</p>
+  {% empty %}
+    <p>No messages yet.</p>
+  {% endfor %}
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="text" placeholder="Type your message..." required>
+  <button type="submit">Send</button>
+</form>
+    

@@ -1,0 +1,21 @@
+{% if show_popup %}
+<div class="modal show" style="display:block;">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+
+      <h5>Tell us about your knowledge of Guruji</h5>
+
+      <form method="post" action="{% url 'survey_form' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+
+        <button type="submit" class="btn btn-primary mt-2">
+          Submit
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endif %}
