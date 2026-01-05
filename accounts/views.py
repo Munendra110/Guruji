@@ -30,6 +30,8 @@ from django.shortcuts import get_object_or_404, redirect
 from django.db.models import Case, When, IntegerField, Q
 from django.core.paginator import Paginator
 from .forms import SearchForm
+from .utils import get_lat_long   
+
 
 
 User = get_user_model()
@@ -61,7 +63,7 @@ class UserRegisterView(View):
             phone = contact_form.cleaned_data.get("phone")
 
             if User.objects.filter(phone=phone).exists():
-                contact_form.add_error("phone", "This phone is allready registered")
+                contact_form.add_error("phone", "This phone is already registered")
                 return render(
                     request,
                     self.template_name,
@@ -72,9 +74,15 @@ class UserRegisterView(View):
             user.phone = phone
             user.save()
 
-
             contact = contact_form.save(commit=False)
             contact.user = user
+
+            address = contact_form.cleaned_data.get("address")
+            if address:
+                lat, lon = get_lat_long(address)
+                contact.latitude = lat
+                contact.longitude = lon
+
             contact.save()
 
             messages.success(request, "Account created! Please login.")

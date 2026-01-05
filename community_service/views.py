@@ -36,7 +36,6 @@ class NeedCreateView(LoginRequiredMixin, View):
             need = form.save(commit=False)
             need.created_by = request.user
 
-            # 🔥 AUTO GEO-CODING
             lat, lon = get_lat_long(need.location)
             if lat is None or lon is None:
                 form.add_error("location", "Invalid location. Please enter a valid address.")
